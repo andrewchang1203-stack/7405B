@@ -1,4 +1,4 @@
-void far();
+void loaderSide();
 void far2();
 void close();
 void test();

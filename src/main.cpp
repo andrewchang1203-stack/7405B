@@ -96,7 +96,7 @@ void competition_initialize() {}
  */
 void autonomous() {
 
-	test();
+	loaderSide();
 }
 
 /**
