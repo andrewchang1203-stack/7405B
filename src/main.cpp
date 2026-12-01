@@ -18,7 +18,12 @@ void on_center_button() {
 		pros::lcd::clear_line(2);
 	}
 }
-
+void distance_offset(){
+	pros::lcd::print(0, "forward: %.2f", forward_distance_sensor.get());
+	pros::lcd::print(1, "backward: %.2f", backward_distance_sensor.get());
+	pros::lcd::print(2, "right: %.2f", right_distance_sensor.get());
+	pros::lcd::print(3, "left: %.2f", left_distance_sensor.get());
+}
 /**
  * Runs initialization code. This occurs as soon as the program is started.
  *

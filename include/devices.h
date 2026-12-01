@@ -20,7 +20,10 @@ extern lemlib::TrackingWheel horizontal_tracking_wheel;
 extern pros::Rotation vertical_rotation;
 extern lemlib::TrackingWheel vertical_tracking_wheel;
 extern lemlib::OdomSensors sensors;
-
+extern pros::Distance forward_distance_sensor;
+extern pros::Distance backward_distance_sensor;
+extern pros::Distance right_distance_sensor;
+extern pros::Distance left_distance_sensor;
 // lemlib config
 extern lemlib::Drivetrain drivetrain;
 extern lemlib::ControllerSettings lateral_controller;
