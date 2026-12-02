@@ -4,7 +4,7 @@
 
 void test(){
     chassis.setPose(0, 0,0);
-    chassis.swingToPoint(5, 20, lemlib::DriveSide::RIGHT, 1000);
+    distanceReset(true, true);
     chassis.waitUntilDone();
 }
 

@@ -137,68 +137,58 @@ pros::adi::Pneumatics claw = pros::adi::Pneumatics('H', false);
 //   starting wall: y = 0             far wall:  y = FIELD_WIDTH
 //   left wall:     x = -FIELD_WIDTH/2 right wall: x = +FIELD_WIDTH/2
 
-struct ResetSensor {
-    pros::Distance* sensor;
-    float forwardOffset; // inches from tracking center to sensor FACE, + = in front
-    float rightOffset;   // inches from tracking center to sensor FACE, + = right
-    float facing;        // degrees clockwise from robot front: 0 fwd, 90 right, 180 back, 270 left
-};
 
-// Offsets from the measurements at the top of this file (cm -> in).
-static const ResetSensor RESET_SENSORS[] = {
-    {&forward_distance_sensor,   0.0f,                    0.0f,                   0.0f},   // forward: none
-    {&backward_distance_sensor, -4.0f / 2.54f,            0.0f,                   180.0f}, // backward: 4cm
-    {&right_distance_sensor,     0.0f,                    (29.0f - 17.5f) / 2.54f, 90.0f},  // right: 29-17.5cm
-    {&left_distance_sensor,      0.0f,                   -11.5f / 2.54f,          270.0f}, // left: 11.5cm
-};
-
-constexpr float FIELD_WIDTH = 140.4f;          // VEX V5RC field, inside wall-to-wall (in)
-constexpr float RESET_ANGLE_TOLERANCE = 15.0f; // deg. Sensor must point within this of straight at a wall
-constexpr float RESET_MAX_RANGE = 60.0f;       // in. Ignore readings farther than this (less accurate)
-constexpr int RESET_MIN_CONFIDENCE = 30;       // 0-63, only checked for readings > 200mm
+constexpr float FIELD_WIDTH = 140.4f; // V5RC field, inside wall-to-wall (in)
+constexpr float CM = 1.0f / 2.54f;    // cm -> in
+constexpr float RESET_MAX_RANGE = 48.0f;  // in. Farther readings are too noisy (~5% error) to trust
+constexpr float RESET_MAX_JUMP = 12.0f;   // in. Ignore readings that disagree with odom by more than this
 
 void distanceReset(bool resetX, bool resetY) {
-    const lemlib::Pose pose = chassis.getPose();
-    const float h = pose.theta * M_PI / 180.0f;
+    lemlib::Pose pose = chassis.getPose();
 
-    // robot's forward and right unit vectors in field coords
-    const float fx = std::sin(h), fy = std::cos(h);
-    const float rx = std::cos(h), ry = -std::sin(h);
+    // snap heading to the nearest 90 deg: 0 = facing far wall, 1 = right, 2 = starting, 3 = left
+    int dir = ((int)std::round(pose.theta / 90.0f) % 4 + 4) % 4;
 
-    float sumX = 0, sumY = 0;
-    int countX = 0, countY = 0;
+    // sensor, offset from tracking center to sensor face (in, along the beam), which way it points (0 fwd, 1 right, 2 back, 3 left)
+    struct { pros::Distance* sensor; float offset; int facing; } resetSensors[] = {
+        {&forward_distance_sensor,  0.0f,                 0}, // forward: none
+        {&backward_distance_sensor, 4.0f * CM,            2}, // backward: 4cm
+        {&right_distance_sensor,    (29.0f - 17.5f) * CM, 1}, // right: 29-17.5cm
+        {&left_distance_sensor,     11.5f * CM,           3}, // left: 11.5cm
+    };
 
-    for (const ResetSensor& s : RESET_SENSORS) {
-        const int mm = s.sensor->get_distance();
-        if (mm <= 0) continue;
-        if (mm > 200 && s.sensor->get_confidence() < RESET_MIN_CONFIDENCE) continue;
-        const float reading = mm / 25.4f;
-        if (reading > RESET_MAX_RANGE) continue;
+    // For each axis keep only the reading from the CLOSEST wall (most accurate).
+    // Don't average: two sensors pointing at opposite walls, or one seeing a
+    // field element / part of the robot, would pull the result to the middle.
+    float bestX = 0, bestY = 0;
+    float bestDX = 1e9f, bestDY = 1e9f;
 
-        // direction the beam points on the field, snapped to the nearest wall
-        float beam = std::fmod(pose.theta + s.facing, 360.0f);
-        if (beam < 0) beam += 360.0f;
-        const int wall = static_cast<int>(std::round(beam / 90.0f)) % 4; // 0:far 1:right 2:starting 3:left
-        float err = beam - wall * 90.0f;
-        if (err > 180.0f) err -= 360.0f;
-        if (std::fabs(err) > RESET_ANGLE_TOLERANCE) continue;
+    for (auto& s : resetSensors) {
+        int mm = s.sensor->get_distance();
+        if (mm <= 0 || mm >= 9999) continue; // no reading
 
-        // perpendicular distance from the sensor face to the wall
-        const float perp = reading * std::cos(err * M_PI / 180.0f);
+        float d = mm / 25.4f + s.offset; // tracking center -> wall
+        if (d > RESET_MAX_RANGE) continue;
 
-        // where the sensor face sits relative to the tracking center, in field coords
-        const float ox = s.forwardOffset * fx + s.rightOffset * rx;
-        const float oy = s.forwardOffset * fy + s.rightOffset * ry;
-
+        int wall = (dir + s.facing) % 4;
+        float value;
         switch (wall) {
-            case 0: sumY += FIELD_WIDTH - perp - oy;        countY++; break; // far wall
-            case 1: sumX += FIELD_WIDTH / 2 - perp - ox;    countX++; break; // right wall
-            case 2: sumY += perp - oy;                      countY++; break; // starting wall
-            case 3: sumX += -FIELD_WIDTH / 2 + perp - ox;   countX++; break; // left wall
+            case 0: value = FIELD_WIDTH - d;     break; // far wall      -> y
+            case 1: value = FIELD_WIDTH / 2 - d; break; // right wall    -> x
+            case 2: value = d;                   break; // starting wall -> y
+            default: value = d - FIELD_WIDTH / 2; break; // left wall    -> x
+        }
+
+        if (wall == 0 || wall == 2) {
+            if (std::fabs(value - pose.y) > RESET_MAX_JUMP) continue; // not the wall
+            if (d < bestDY) { bestDY = d; bestY = value; }
+        } else {
+            if (std::fabs(value - pose.x) > RESET_MAX_JUMP) continue;
+            if (d < bestDX) { bestDX = d; bestX = value; }
         }
     }
 
-    chassis.setPose((resetX && countX > 0) ? sumX / countX : pose.x,
-                    (resetY && countY > 0) ? sumY / countY : pose.y,
-                    pose.theta);
+    if (resetX && bestDX < 1e9f) pose.x = bestX;
+    if (resetY && bestDY < 1e9f) pose.y = bestY;
+    chassis.setPose(pose.x, pose.y, pose.theta);
 }
