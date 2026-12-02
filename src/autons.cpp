@@ -11,36 +11,70 @@ void test(){
 void loaderSide() {
     chassis.setPose(0,0,0);
     cascade.set_zero_position(0);
-    //toggle.move(127);
-    //chassis.waitUntilDone();
-    cascade.move_absolute(-200, 127);
-    //pros::delay(300);
-    //chassis.swingToPoint(13.62, 30.3, lemlib::DriveSide::RIGHT, 1000);
-    //chassis.moveToPoint(6.5,15,700, {.earlyExitRange = 3});
-    //chassis.moveToPoint(0,16,1000);
-    //chassis.turnToHeading(90,1000);
-    chassis.moveToPoint(25,23,1000, {.maxSpeed = 70});
+    cascade.move_absolute(-350, 127);
+    chassis.moveToPoint(25,22,1000, {.maxSpeed = 80});
     chassis.waitUntilDone();
     pros::delay(500);
+    cascade.move_absolute(-100, 127);
+    pros::delay(400);
     claw.toggle();
-    pros::delay(1000);
-    chassis.moveToPoint(11,23,1000, {.forwards = false});
-    chassis.turnToPoint(32,10,1000);
+    pros::delay(200);
+    //1st pin done
+    chassis.moveToPoint(11,23,700, {.forwards = false});
+    chassis.turnToPoint(32,10,700);
     cascade.move_absolute(0, -127);
     chassis.moveToPoint(33,7.7,1000, {.maxSpeed = 70});
-    chassis.swingToPoint(35, 1, lemlib::DriveSide::RIGHT, 1000);
+    chassis.swingToPoint(35, 1, lemlib::DriveSide::RIGHT, 1000);//swing to pin
     chassis.waitUntilDone();
     claw.toggle();
-    chassis.turnToHeading(0, 1000);
+    pros::delay(200);
+    cascade.move_absolute(-500, 127);
+    chassis.turnToHeading(90, 600);//after grabbing 2nd pin
+    chassis.moveToPoint(18.5, 11, 700, {.forwards = false});
+    chassis.turnToPoint(26, 18, 500);
+    chassis.moveToPoint(26, 18, 600); //movetogoal
+    chassis.waitUntilDone();
     cascade.move_absolute(-300, 127);
-    chassis.moveToPoint(26.23, 7.44, 1000);
+    pros::delay(300);
+    claw.toggle();
+    pros::delay(300);
+    chassis.moveToPoint(15.88, 7.71, 700, {.forwards = false});
+    
+    chassis.turnToPoint(-6, -4.2, 600);
+    cascade.move_absolute(0, -127);
+    chassis.moveToPoint(-5, -3.5, 1000 ,{.maxSpeed = 100});
+    chassis.swingToPoint(-8.8, -1, lemlib::DriveSide::LEFT, 1000,{.forwards = false, .maxSpeed = 70});
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+    chassis.turnToHeading(-90, 600);
+    chassis.moveToPoint(0, -4.2, 1000);
+    cascade.move_absolute(-500, 127);
+    chassis.moveToPoint(15, -4.93, 1000);
+    cascade.move_absolute(-400, 127);
+    pros::delay(100);
+    claw.toggle();
+
+
+    //2nd pin done
+
+
+    /*
+
+    chassis.swingToPoint(27, -1, lemlib::DriveSide::RIGHT, 1000, {.forwards = false, .maxSpeed = 80});
+    cascade.move_absolute(-500, 127);
+    chassis.turnToPoint(25,23,1000);
+    chassis.moveToPoint(25,23,1000, {.maxSpeed = 70});
+    //chassis.moveToPoint(26.23, 7.44, 1000);
     chassis.waitUntilDone();
     pros::delay(500);
+    cascade.move_absolute(-300, 127);
+    pros::delay(200);
     claw.toggle();
     pros::delay(500);
     // chassis.moveToPoint(26.23, 3, 1000, {.forwards = false});
     //cascade.move_absolute(400, 127);
-    
+    */
 
 }
 

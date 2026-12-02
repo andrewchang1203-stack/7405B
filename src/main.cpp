@@ -96,7 +96,7 @@ void competition_initialize() {}
  */
 void autonomous() {
 
-	loaderside();
+	loaderSide();
 }
 
 /**
@@ -117,14 +117,15 @@ void opcontrol() {
 	pros::Controller master(pros::E_CONTROLLER_MASTER);
 	left_motor_group.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
 	right_motor_group.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
+	cascade.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
 	pros::MotorGroup left_mg({10, 16});    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
 	pros::MotorGroup right_mg({7, 19});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
 	
 	while (true) {
 		int dir = master.get_analog(ANALOG_LEFT_Y);    // Gets amount forward/backward from left joystick
 		int turn = master.get_analog(ANALOG_RIGHT_X);  // Gets the turn left/right from right joystick
-		left_motor_group.move(dir + turn);
-		right_motor_group.move(dir - turn);
+		left_motor_group.move(-dir + turn);
+		right_motor_group.move(-dir - turn);
 		// pros::lcd::print(0, "%d %d %d", (pros::lcd::read_buttons() & LCD_BTN_LEFT) >> 2,
 		//                  (pros::lcd::read_buttons() & LCD_BTN_CENTER) >> 1,
 		//                  (pros::lcd::read_buttons() & LCD_BTN_RIGHT) >> 0);  // Prints status of the emulated screen LCDs
