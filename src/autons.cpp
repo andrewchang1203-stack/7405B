@@ -4,7 +4,7 @@
 
 void test(){
     chassis.setPose(0, 0,0);
-    chassis.turnToHeading(180, 6000);
+    chassis.swingToPoint(5, 20, lemlib::DriveSide::RIGHT, 1000);
     chassis.waitUntilDone();
 }
 
@@ -13,7 +13,7 @@ void loaderSide() {
     cascade.set_zero_position(0);
     //toggle.move(127);
     //chassis.waitUntilDone();
-    cascade.move_absolute(-300, 127);
+    cascade.move_absolute(-200, 127);
     //pros::delay(300);
     //chassis.swingToPoint(13.62, 30.3, lemlib::DriveSide::RIGHT, 1000);
     //chassis.moveToPoint(6.5,15,700, {.earlyExitRange = 3});
@@ -21,17 +21,23 @@ void loaderSide() {
     //chassis.turnToHeading(90,1000);
     chassis.moveToPoint(25,23,1000, {.maxSpeed = 70});
     chassis.waitUntilDone();
+    pros::delay(500);
     claw.toggle();
     pros::delay(1000);
     chassis.moveToPoint(11,23,1000, {.forwards = false});
     chassis.turnToPoint(32,10,1000);
     cascade.move_absolute(0, -127);
     chassis.moveToPoint(33,7.7,1000, {.maxSpeed = 70});
-    chassis.swingToPoint(40, -1, lemlib::DriveSide::RIGHT, 1000);
-    chassis.turnToHeading(180, 1000);
-    // chassis.turnToHeading(0, 1000);
-    // cascade.move_absolute(-200, 127);
-    // chassis.moveToPoint(26.23, 7.44, 1000);
+    chassis.swingToPoint(35, 1, lemlib::DriveSide::RIGHT, 1000);
+    chassis.waitUntilDone();
+    claw.toggle();
+    chassis.turnToHeading(0, 1000);
+    cascade.move_absolute(-300, 127);
+    chassis.moveToPoint(26.23, 7.44, 1000);
+    chassis.waitUntilDone();
+    pros::delay(500);
+    claw.toggle();
+    pros::delay(500);
     // chassis.moveToPoint(26.23, 3, 1000, {.forwards = false});
     //cascade.move_absolute(400, 127);
     
@@ -39,7 +45,7 @@ void loaderSide() {
 }
 
 void far2(){
-     chassis.setPose(0, 0, 0);
+    chassis.setPose(0, 0, 0);
     cascade.move_absolute(1320, 127);
     pros::delay(200);
     chassis.moveToPoint(0, -10, 500, {.forwards = false});
