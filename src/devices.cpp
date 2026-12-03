@@ -43,7 +43,7 @@ pros::Distance forward_distance_sensor(16);
 pros::Distance backward_distance_sensor(17);
 pros::Distance right_distance_sensor(15);
 pros::Distance left_distance_sensor(14);
-
+pros::Distance clawdistance(12);
 pros::Rotation horizontal_rotation(18);
 pros::Rotation vertical_rotation(19);
 

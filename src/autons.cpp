@@ -1,6 +1,7 @@
 #include "main.h"
 #include "devices.h"
 #include "lift.h"
+#include "pros/motors.h"
 
 void test(){
     chassis.setPose(0, 0,0);
@@ -9,27 +10,32 @@ void test(){
 }
 
 void loaderSide() {
+    //goes to the goal to place first pin
     chassis.setPose(0,0,0);
     cascade.set_zero_position(0);
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
     cascade.move_absolute(-350, 127);
-    chassis.moveToPoint(25,22,1000, {.maxSpeed = 80});
+    chassis.moveToPoint(25,22,800, {.maxSpeed = 80});
     chassis.waitUntilDone();
-    pros::delay(500);
-    cascade.move_absolute(-100, 127);
-    pros::delay(400);
-    claw.toggle();
     pros::delay(200);
+    cascade.move_absolute(-100, 127);
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(100);
     //1st pin done
-    chassis.moveToPoint(11,23,700, {.forwards = false});
-    chassis.turnToPoint(32,10,700);
+
+    //moving to the first wall pin
+    chassis.moveToPoint(11,23,500, {.forwards = false});
+    chassis.turnToPoint(32,10,500);
     cascade.move_absolute(0, -127);
-    chassis.moveToPoint(33,7.7,1000, {.maxSpeed = 70});
+    chassis.moveToPoint(33,7.7,900, {.maxSpeed = 70});
     chassis.swingToPoint(35, 1, lemlib::DriveSide::RIGHT, 1000);//swing to pin
     chassis.waitUntilDone();
     claw.toggle();
     pros::delay(200);
-    distanceReset(false, true);
+    //distanceReset(false, true);
     pros::delay(100);
+    //has the first wall pin, going to goal
     cascade.move_absolute(-500, 127);
     chassis.turnToHeading(90, 600);//after grabbing 2nd pin
     chassis.moveToPoint(18.5, 11, 700, {.forwards = false});
@@ -44,24 +50,28 @@ void loaderSide() {
     //2nd pin done
     chassis.turnToPoint(-6, -4.2, 600);
     cascade.move_absolute(0, -127);
-    chassis.moveToPoint(-5, -3.5, 1000 ,{.maxSpeed = 100});
+    chassis.moveToPoint(-10, -6, 1000 ,{.maxSpeed = 100});
+    chassis.turnToHeading(-120, 1000);
     
-    chassis.swingToPoint(-8.8, -1, lemlib::DriveSide::LEFT, 1000,{.forwards = false, .maxSpeed = 70});
+    //getting 2nd wall pin
+    chassis.swingToPoint(-11, -1, lemlib::DriveSide::LEFT, 1000,{.forwards = false, .maxSpeed = 70});
     chassis.waitUntilDone();
     distanceReset(true, false);
     claw.toggle();
     pros::delay(200);
+    chassis.turnToHeading(-90, 1000);
 
-    
-    chassis.turnToHeading(-90, 600, {.direction = AngularDirection::CCW_COUNTERCLOCKWISE});
-    chassis.moveToPoint(0, 4.2, 1000);
-    cascade.move_absolute(-500, 127);
-    chassis.moveToPoint(-15, 4.93, 1000);
+    //going to goal
+    chassis.moveToPoint(-11, -4.5, 800);
+    cascade.move_absolute(-600, 127);
+    chassis.turnToHeading(0, 500);
+    chassis.moveToPoint(-25, 9.5, 800);
     chassis.waitUntilDone();
-    cascade.move_absolute(-400, 127);
-    pros::delay(200);
-    claw.toggle();
-    
+    cascade.move_absolute(-200, 80);
+    //pros::delay(200);
+    //claw.toggle();
+
+
 
 
     
@@ -108,6 +118,7 @@ void far2(){
     cascade.move_absolute(400, 127);
     pros::delay(500);
     claw.toggle();
+
     //to goal second time
     //chassis.moveToPoint(-6, -13.5, 1000);
 
@@ -152,7 +163,10 @@ void close() {
     cascade.move_absolute(400, 127);
     pros::delay(200);
     claw.toggle();
-    pros::delay(600);
+    pros::delay(500);
+    cascade.move_absolute(-400,127);
+    chassis.moveToPoint(-4, -4, 1000, {.forwards = false});
     chassis.moveToPoint(0, -13.5, 1000);
-    
+    chassis.turnToHeading(47, 700);
+    chassis.moveToPoint(-14, 5, 1000, {.maxSpeed = 50});
 }
