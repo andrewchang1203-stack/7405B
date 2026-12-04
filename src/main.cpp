@@ -130,19 +130,19 @@ void opcontrol() {
 	while (true) {
 		int dir = master.get_analog(ANALOG_LEFT_Y);    // Gets amount forward/backward from left joystick
 		int turn = master.get_analog(ANALOG_RIGHT_X);  // Gets the turn left/right from right joystick
-		left_motor_group.move(-dir + turn);
-		right_motor_group.move(-dir - turn);
+		left_motor_group.move(dir + turn);
+		right_motor_group.move(dir - turn);
 		// pros::lcd::print(0, "%d %d %d", (pros::lcd::read_buttons() & LCD_BTN_LEFT) >> 2,
 		//                  (pros::lcd::read_buttons() & LCD_BTN_CENTER) >> 1,
 		//                  (pros::lcd::read_buttons() & LCD_BTN_RIGHT) >> 0);  // Prints status of the emulated screen LCDs
 
 		// Arcade control scheme
-		if (controller.get_digital(DIGITAL_R2)) {
+		if (controller.get_digital(DIGITAL_L2)) {
 			cascade.move(127);
 			toggle.move(127);
 			//lift.setTarget(0);
 		}
-		else if (controller.get_digital(DIGITAL_R1)) {
+		else if (controller.get_digital(DIGITAL_L1)) {
 			cascade.move(-127);
 			toggle.move(-127);
 			//left_motor_group.move_voltage(50);
@@ -151,10 +151,10 @@ void opcontrol() {
 			cascade.move(0); 
 		}
 	
-		if (controller.get_digital_new_press(DIGITAL_L2)) {
+		if (controller.get_digital_new_press(DIGITAL_R1)) {
 			claw.toggle();
 		}
-		if (controller.get_digital(DIGITAL_L1)){
+		if (controller.get_digital(DIGITAL_R2)){
 			toggle.move(-127);
 		}
 		else{
