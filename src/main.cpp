@@ -2,6 +2,7 @@
 #include "lemlib/api.hpp" // IWYU pragma: keep
 #include "devices.h"
 #include "autons.h"
+#include "claw.h"
 
 /**
  * A callback function for LLEMU's center button.
@@ -9,6 +10,7 @@
  * When this callback is fired, it will toggle line 2 of the LCD text between
  * "I was pressed!" and nothing.
  */
+// bool readyToClamp = true; // moved to claw.cpp
 void on_center_button() {
 	static bool pressed = false;
 	pressed = !pressed;
@@ -45,10 +47,11 @@ void initialize() {
     pros::lcd::print(0, "Calibrating...");
 
     chassis.calibrate();
+    clawInit(); // zero cascade encoder (lift must be DOWN at boot)
 	//lift.start();
 	pros::delay(1000);//delay for thought
     chassis.setPose(0, 0, 0);
-
+	claw.toggle();
     pros::lcd::print(0, "Calibration done");
 
     pros::Task screen_task([] {
@@ -64,12 +67,7 @@ void initialize() {
     });
 }
 
-void autoclamp(){
-	if (clawdistance.get() < 10) {
-		claw.toggle();
-	}
 
-}
 
 /**
  * Runs while the robot is in the disabled state of Field Management System or
@@ -118,8 +116,15 @@ void autonomous() {
  * operator control task will be stopped. Re-enabling the robot will restart the
  * task, not resume it from where it left off.
  */
-void opcontrol() {
 
+	
+	
+	
+	
+
+
+void opcontrol() {
+	// bool done = true; // replaced by clawLiftActive()
 	pros::Controller master(pros::E_CONTROLLER_MASTER);
 	left_motor_group.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
 	right_motor_group.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
@@ -127,40 +132,78 @@ void opcontrol() {
 	pros::MotorGroup left_mg({10, 16});    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
 	pros::MotorGroup right_mg({7, 19});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
 	
+	bool wasR2 = false; // so toggle only stops port 10 once on release, not every loop (port 10 is also in cascade)
 	while (true) {
 		int dir = master.get_analog(ANALOG_LEFT_Y);    // Gets amount forward/backward from left joystick
 		int turn = master.get_analog(ANALOG_RIGHT_X);  // Gets the turn left/right from right joystick
 		left_motor_group.move(dir + turn);
 		right_motor_group.move(dir - turn);
+		
 		// pros::lcd::print(0, "%d %d %d", (pros::lcd::read_buttons() & LCD_BTN_LEFT) >> 2,
 		//                  (pros::lcd::read_buttons() & LCD_BTN_CENTER) >> 1,
 		//                  (pros::lcd::read_buttons() & LCD_BTN_RIGHT) >> 0);  // Prints status of the emulated screen LCDs
 
 		// Arcade control scheme
 		if (controller.get_digital(DIGITAL_L2)) {
+			clawCancelLift(); // driver takes the cascade back from autoclamp
 			cascade.move(127);
-			toggle.move(127);
+			//toggle.move(127);
 			//lift.setTarget(0);
 		}
 		else if (controller.get_digital(DIGITAL_L1)) {
+			clawCancelLift(); // driver takes the cascade back from autoclamp
 			cascade.move(-127);
-			toggle.move(-127);
+			//toggle.move(-127);
 			//left_motor_group.move_voltage(50);
 		}
-		else {
+		// else if(done) {
+		else if (!clawLiftActive()) {
 			cascade.move(0); 
 		}
-	
+		// if (controller.get_digital_new_press(DIGITAL_R1)) {
+		// 	claw.toggle();		
+		// 	
+		// }
+		// if(clawdistance.get()>500){
+		// 	readyToClamp = true;
+		// }
+		// 
+		// if ((clawdistance.get() < 60 + (240/127)/0.01*(exp(0.01*dir)-1))&&readyToClamp==true) {
+		// 	claw.toggle();
+		// 	
+		// 	readyToClamp = false;
+		// 	cascade.move_absolute(-600, 127);
+		// 	done = false;
+		// }
+
+		// claw (see claw.h)
 		if (controller.get_digital_new_press(DIGITAL_R1)) {
-			claw.toggle();
+			clawToggle();
 		}
-		if (controller.get_digital(DIGITAL_R2)){
+		if (controller.get_digital_new_press(DIGITAL_A)) {
+			autoClampToggle();
+			controller.rumble(autoClampEnabled() ? "." : "-"); // short = on, long = off
+		}
+		// autoClamp(dir);
+		autoClamp(); // scales on bot speed
+	
+		
+		// if (controller.get_digital(DIGITAL_R2)){
+		// 	toggle.move(-127);
+		// }
+		// else{
+		// 	toggle.move(0);
+		// }
+		// R2 runs port 10 alone as the toggle (overrides cascade on port 10 while held)
+		bool r2 = controller.get_digital(DIGITAL_R2);
+		if (r2) {
 			toggle.move(-127);
 		}
-		else{
-			toggle.move(0);
+		else if (wasR2) {
+			toggle.move(0); // just released, hand port 10 back to cascade
 		}
+		wasR2 = r2;
 		
-		pros::delay(20);                               // Run for 20 ms then update
+		pros::delay(15);                               // Run for 20 ms then update
 	}
 }

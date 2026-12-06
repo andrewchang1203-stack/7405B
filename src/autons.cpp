@@ -15,8 +15,9 @@ void loaderSide() {
     chassis.setPose(0,0,0);
     cascade.set_zero_position(0);
     cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+    
     toggle.move(-127);
-    pros::delay(370);
+    pros::delay(500);
     toggle.move(0);
     cascade.move_absolute(-420, 127);
     chassis.moveToPoint(25,22,800, {.maxSpeed = 80});
@@ -53,15 +54,18 @@ void loaderSide() {
     chassis.moveToPoint(14.4, 7.7, 700, {.forwards = false});
     //2nd pin done
 
+    
 
-    chassis.turnToPoint(-6, -2.7, 600);
+    chassis.turnToPoint(-4.21, 1, 600);
     cascade.move_absolute(0, -127);
-    chassis.moveToPoint(-9, -2.7, 1000 ,{.maxSpeed = 70});
-    chassis.turnToHeading(-124, 600);
-    chassis.swingToPoint(-13, -1.13, lemlib::DriveSide::LEFT, 800,{.forwards = false, .maxSpeed = 100});
-    chassis.waitUntilDone();
-    claw.toggle();
-    pros::delay(200);
+    chassis.moveToPoint(-4.21, 1, 1000 ,{.maxSpeed = 70});
+    chassis.turnToPoint(-1.6, -2.75, 1000);
+    chassis.moveToPoint(-1.6, -2.75, 1000);
+    chassis.swingToPoint(-1.6, -2.75, lemlib::DriveSide::LEFT, 800,{.forwards = false, .maxSpeed = 100});
+    //chassis.waitUntilDone();
+    //claw.toggle();
+    //pros::delay(200);
+    /*
     chassis.turnToHeading(-90, 700);
     chassis.moveToPoint(0, -5.1, 800, {.forwards = false});
     cascade.move_absolute(-600, 127);
@@ -71,7 +75,7 @@ void loaderSide() {
     cascade.move_absolute(-400, 127);
     pros::delay(300);
     claw.toggle();
-    
+    */
     /*
     
     //getting 2nd wall pin
