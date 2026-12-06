@@ -2,10 +2,10 @@
 #include <cmath>
 #include <algorithm>
 
-static bool autoClampOn = true;   // driver toggle (button A), starts enabled
-static bool readyToClamp = true;  // autoclamp armed
-static uint32_t lastClawMove = 0; // pros::millis() when the claw last moved
-static bool liftActive = false;   // cascade is doing the post-clamp move_absolute
+static bool autoClampOn = true;   
+static bool readyToClamp = true; 
+static uint32_t lastClawMove = 0; 
+static bool liftActive = false;   
 
 void clawInit() {
     cascade.tare_position_all();

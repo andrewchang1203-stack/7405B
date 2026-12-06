@@ -51,7 +51,7 @@ void initialize() {
 	//lift.start();
 	pros::delay(1000);//delay for thought
     chassis.setPose(0, 0, 0);
-	claw.toggle();
+	
     pros::lcd::print(0, "Calibration done");
 
     pros::Task screen_task([] {
@@ -99,8 +99,9 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-
+	//skills();
 	farSide();
+	//loaderSide();
 }
 
 /**
