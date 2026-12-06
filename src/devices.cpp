@@ -122,7 +122,7 @@ lemlib::Chassis chassis(drivetrain,         // drivetrain settings
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-pros::adi::Pneumatics claw = pros::adi::Pneumatics('H', false);
+pros::adi::Pneumatics claw = pros::adi::Pneumatics('H', true);
 
 // initialize function. Runs on program startup
 

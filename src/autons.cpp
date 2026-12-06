@@ -104,6 +104,62 @@ void loaderSide() {
 
 }
 
+void farSide(){
+    //score first pin
+    chassis.setPose(0,0,0);
+    cascade.set_zero_position(0);
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+    toggle.move(-127);
+    pros::delay(370);
+    toggle.move(0);
+    cascade.move_absolute(-420, 127);
+    chassis.moveToPoint(-20.7,8.7,1800, {.maxSpeed = 70});
+    chassis.waitUntilDone();
+    pros::delay(200);
+    cascade.move_absolute(-100, 127);
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(100);
+
+    //get wall pin
+    chassis.moveToPoint(3,8,1000, {.forwards = false});
+    chassis.turnToPoint(-7,-3,1000);
+    cascade.move_absolute(0, -119);
+    chassis.moveToPoint(-9,-1,1000, {.maxSpeed = 70});
+    chassis.swingToPoint(-13, -1, lemlib::DriveSide::LEFT, 800, {.forwards = false, .maxSpeed = 70});//swing to pin
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+
+    //has pin, going to goal
+    cascade.move_absolute(-600, 127);
+    chassis.turnToHeading(-90, 1000);//after grabbing 2nd pin
+    chassis.moveToPoint(-6, 1, 1000, {.forwards = false});
+    chassis.turnToPoint(25, 24.5, 1000);
+    chassis.moveToPoint(25, 24.5, 1000); //movetogoal
+    chassis.waitUntilDone();
+    cascade.move_absolute(-300, 127);
+    pros::delay(300);
+    claw.toggle();
+    pros::delay(300);
+
+    //getting second wall pin
+    chassis.moveToPoint(9.5, 21, 700, {.forwards = false});
+    cascade.move_absolute(0, -127);
+    chassis.turnToPoint(31, 6, 1000);
+    chassis.moveToPoint(31, 6, 1000);
+    chassis.swingToPoint(35, -1, lemlib::DriveSide::LEFT, 1200);
+    chassis.waitUntilDone();
+    claw.toggle();
+    // pros::delay(300);
+    // cascade.move_absolute(-600, 127);
+
+    // //scoring
+    // chassis.turnToHeading(180, 1000);
+
+   
+}
+
 void far2(){
     chassis.setPose(0, 0, 0);
     cascade.move_absolute(1320, 127);
