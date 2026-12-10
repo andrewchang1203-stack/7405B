@@ -198,7 +198,7 @@ void opcontrol() {
 		// R2 runs port 10 alone as the toggle (overrides cascade on port 10 while held)
 		bool r2 = controller.get_digital(DIGITAL_R2);
 		if (r2) {
-			toggle.move(-127);
+			toggle.move(127);
 		}
 		else if (wasR2) {
 			toggle.move(0); // just released, hand port 10 back to cascade
