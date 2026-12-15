@@ -40,7 +40,7 @@ void distanceReset(Sensor close, Sensor far, Sensor right, Sensor left)
                                &backward_distance_sensor, &left_distance_sensor};
     // sensor position from the tracking center (in): fwd = toward robot front, rgt = toward robot right
     // FRONT fwd and RIGHT rgt are measured on this robot, the rest are still TODO
-    const double fwd[4]   = {-0.08, 3.5, 2.5,    -0.5};
+    const double fwd[4]   = {7.88, 3.5,  -5.03,  -0.5};
     const double rgt[4]   = {0.25, 4.55, -5.125, -4.75};
     const double mount[4] = {0, 90, 180, -90};   // direction each sensor faces vs. robot front
 
@@ -58,8 +58,17 @@ void distanceReset(Sensor close, Sensor far, Sensor right, Sensor left)
         if (assign[w] == NONE) continue;
         int i = assign[w];
 
-        double mm = sens[i]->get();                     // one reading, taken now
-        if (mm <= 0 || mm >= 2000) continue;            // nothing seen / out of range
+        // keep reading until the sensor gives a valid value (it updates every ~33 ms
+        // and can return 0 / an error right after startup). Gives up after 500 ms
+        // so a sensor that's unplugged or sees no wall can't freeze the auton.
+        double mm = sens[i]->get();
+        int start = pros::millis();
+        while ((mm <= 0 || mm >= 2000) && pros::millis() - start < 500)
+        {
+            pros::delay(10);
+            mm = sens[i]->get();
+        }
+        if (mm <= 0 || mm >= 2000) continue;            // still nothing: unplugged or no wall in range
         double d = mm / 25.4;                           // mm -> in
         double a = th + mount[i] * M_PI / 180.0;        // beam direction in field frame
         double sa = sin(a), ca = cos(a);                // +x and +y components of the beam

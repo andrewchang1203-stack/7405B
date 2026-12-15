@@ -1,12 +1,54 @@
 //#include "main.h"
 #include "devices.h"
 //#include "lift.h"
+#include "claw.h"
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
 
 void test2(){
-    chassis.setPose(0, 0, 180);                    // heading must be the real field heading (0 = facing far wall)
-    distanceReset(FRONT, NONE, LEFT, NONE);      // close, far, right, left wall sensors
+    chassis.setPose(0, 0, 0);  
+    cascade.move_absolute(-420, 127);  
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);                // heading must be the real field heading (0 = facing far wall)
+    distanceReset(BACK, NONE, RIGHT, NONE); 
+    chassis.moveToPoint(73, 23.9, 700);     // close, far, right, left wall sensors
+    chassis.turnToPoint(99, 31.8, 700);
+    chassis.moveToPoint(99, 31.8, 1000);   
+    chassis.waitUntilDone();
+    cascade.move_absolute(-100, 127);
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(200);
+    //distanceReset(BACK, NONE, RIGHT, NONE); 
+    //1st pin scored going to 2nd
+    
+    chassis.moveToPoint(86.2, 31.8, 900, {.forwards = false});   
+    cascade.move_absolute(0, 127);
+    while(true){
+        chassis.turnToHeading(0, 1000, {.maxSpeed = 30});
+        if(clawdistance.get() < 35){
+            break;
+        }
+    }
+    /*
+    chassis.moveToPoint(91.2, 44.8, 1000, {.maxSpeed = 70}, true);   
+    chassis.moveToPoint(94.5, 48.8, 1000, {.maxSpeed = 30}, true);   
+    pros::delay(200);
+    claw.toggle();
+    /*
+    pros::delay(200);
+    cascade.move_absolute(-650, 127);  
+    chassis.turnToPoint(108.5, 34.3, 1000, {.maxSpeed = 70});   
+    chassis.moveToPoint(108.5, 34.3, 1000, {.maxSpeed = 70});   
+    chassis.waitUntilDone();
+    cascade.move_absolute(-360, 127);
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(200);
+    //2nd pin scored
+    /**/
+
+
+
 }
 void test(){
     //score first pin
