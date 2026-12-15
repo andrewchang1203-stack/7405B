@@ -4,3 +4,4 @@ void close();
 void test();
 void farSide();
 void skills();
+void test2();

@@ -25,9 +25,9 @@ extern pros::Distance backward_distance_sensor;
 extern pros::Distance right_distance_sensor;
 extern pros::Distance left_distance_sensor;
 extern pros::Distance clawdistance;
-// Re-measures X/Y from the field walls using the distance sensors.
-// (0, 0) = middle of the starting-side wall, +Y points across the field.
-void distanceReset(bool resetX = true, bool resetY = true);
+// Distance reset (defined in main.cpp). Pass which sensor reads each wall, NONE to skip.
+enum Sensor { NONE = -1, FRONT, RIGHT, BACK, LEFT };
+void distanceReset(Sensor close, Sensor far, Sensor right, Sensor left);
 // lemlib config
 extern lemlib::Drivetrain drivetrain;
 extern lemlib::ControllerSettings lateral_controller;

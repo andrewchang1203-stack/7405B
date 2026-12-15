@@ -40,10 +40,10 @@ lemlib::Drivetrain drivetrain(&left_motor_group,  // left motor group
 // imu
 pros::Imu imu(11);
 
-pros::Distance forward_distance_sensor(16);
-pros::Distance backward_distance_sensor(17);
-pros::Distance right_distance_sensor(15);
-pros::Distance left_distance_sensor(14);
+pros::Distance forward_distance_sensor(15);
+pros::Distance backward_distance_sensor(14);
+pros::Distance right_distance_sensor(16);
+pros::Distance left_distance_sensor(17);
 pros::Distance clawdistance(12);
 pros::Rotation horizontal_rotation(18);
 pros::Rotation vertical_rotation(19);
@@ -125,71 +125,3 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 pros::adi::Pneumatics claw = pros::adi::Pneumatics('H', true);
 
 // initialize function. Runs on program startup
-
-// ---------------------------------------------------------------------------
-// Distance reset
-// ---------------------------------------------------------------------------
-// Uses the distance sensors to re-measure how far the robot is from the field
-// walls and overwrites the odom X/Y (heading is left alone, the IMU is better).
-//
-// Field frame: inches, (0, 0) is the middle of the STARTING-side wall.
-// +Y points from the starting wall across the field, +X is to the right when
-// facing +Y. Heading is degrees clockwise from +Y (LemLib convention).
-//   starting wall: y = 0             far wall:  y = FIELD_WIDTH
-//   left wall:     x = -FIELD_WIDTH/2 right wall: x = +FIELD_WIDTH/2
-
-
-constexpr float FIELD_WIDTH = 140.4f; // V5RC field, inside wall-to-wall (in)
-constexpr float CM = 1.0f / 2.54f;    // cm -> in
-constexpr float RESET_MAX_RANGE = 48.0f;  // in. Farther readings are too noisy (~5% error) to trust
-constexpr float RESET_MAX_JUMP = 12.0f;   // in. Ignore readings that disagree with odom by more than this
-
-void distanceReset(bool resetX, bool resetY) {
-    lemlib::Pose pose = chassis.getPose();
-
-    // snap heading to the nearest 90 deg: 0 = facing far wall, 1 = right, 2 = starting, 3 = left
-    int dir = ((int)std::round(pose.theta / 90.0f) % 4 + 4) % 4;
-
-    // sensor, offset from tracking center to sensor face (in, along the beam), which way it points (0 fwd, 1 right, 2 back, 3 left)
-    struct { pros::Distance* sensor; float offset; int facing; } resetSensors[] = {
-        {&forward_distance_sensor,  0.0f,                 0}, // forward: none
-        {&backward_distance_sensor, 4.0f * CM,            2}, // backward: 4cm
-        {&right_distance_sensor,    (29.0f - 17.5f) * CM, 1}, // right: 29-17.5cm
-        {&left_distance_sensor,     11.5f * CM,           3}, // left: 11.5cm
-    };
-
-    // For each axis keep only the reading from the CLOSEST wall (most accurate).
-    // Don't average: two sensors pointing at opposite walls, or one seeing a
-    // field element / part of the robot, would pull the result to the middle.
-    float bestX = 0, bestY = 0;
-    float bestDX = 1e9f, bestDY = 1e9f;
-
-    for (auto& s : resetSensors) {
-        int mm = s.sensor->get_distance();
-        if (mm <= 0 || mm >= 9999) continue; // no reading
-
-        float d = mm / 25.4f + s.offset; // tracking center -> wall
-        if (d > RESET_MAX_RANGE) continue;
-
-        int wall = (dir + s.facing) % 4;
-        float value;
-        switch (wall) {
-            case 0: value = FIELD_WIDTH - d;     break; // far wall      -> y
-            case 1: value = FIELD_WIDTH / 2 - d; break; // right wall    -> x
-            case 2: value = d;                   break; // starting wall -> y
-            default: value = d - FIELD_WIDTH / 2; break; // left wall    -> x
-        }
-
-        if (wall == 0 || wall == 2) {
-            if (std::fabs(value - pose.y) > RESET_MAX_JUMP) continue; // not the wall
-            if (d < bestDY) { bestDY = d; bestY = value; }
-        } else {
-            if (std::fabs(value - pose.x) > RESET_MAX_JUMP) continue;
-            if (d < bestDX) { bestDX = d; bestX = value; }
-        }
-    }
-
-    if (resetX && bestDX < 1e9f) pose.x = bestX;
-    if (resetY && bestDY < 1e9f) pose.y = bestY;
-    chassis.setPose(pose.x, pose.y, pose.theta);
-}

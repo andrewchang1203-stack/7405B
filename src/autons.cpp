@@ -4,6 +4,10 @@
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
 
+void test2(){
+    chassis.setPose(0, 0, 180);                    // heading must be the real field heading (0 = facing far wall)
+    distanceReset(FRONT, NONE, LEFT, NONE);      // close, far, right, left wall sensors
+}
 void test(){
     //score first pin
     
@@ -76,7 +80,6 @@ void skills() {
     chassis.waitUntilDone();
     claw.toggle();
     pros::delay(200);
-    //distanceReset(false, true);
     pros::delay(100);
     //has the first wall pin, going to goal
     cascade.move_absolute(-500, 127);
@@ -138,7 +141,6 @@ void skills() {
     //getting 2nd wall pin
     
     chassis.waitUntilDone();
-    distanceReset(true, false);
     claw.toggle();
     pros::delay(200);
     chassis.turnToHeading(-90, 1000);
@@ -190,7 +192,6 @@ void loaderSide() {
     chassis.waitUntilDone();
     claw.toggle();
     pros::delay(200);
-    //distanceReset(false, true);
     pros::delay(100);
     //has the first wall pin, going to goal
     cascade.move_absolute(-500, 127);
@@ -244,7 +245,6 @@ void loaderSide() {
     //getting 2nd wall pin
     
     chassis.waitUntilDone();
-    distanceReset(true, false);
     claw.toggle();
     pros::delay(200);
     chassis.turnToHeading(-90, 1000);
