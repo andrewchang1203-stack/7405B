@@ -102,6 +102,7 @@ void autonomous() {
 	//skills();
 	farSide();
 	//loaderSide();
+	//test();
 }
 
 /**
