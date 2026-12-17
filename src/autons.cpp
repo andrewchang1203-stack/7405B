@@ -7,28 +7,83 @@
 
 
 void test2(){
-    chassis.setPose(0, 0, 0); 
-    cascade.move_absolute(-420, 127);  
-    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);                // heading must be the real field heading (0 = facing far wall)
-    distanceReset(BACK, NONE, RIGHT, NONE);
+    roofToggle.toggle();
+    chassis.setPose(73, 0, 0); 
+    
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);     
+              // heading must be the real field heading (0 = facing far wall)
+    distanceReset(BACK, NONE, NONE, NONE);
+    pros::delay(100);
     //put preload in goal 
     chassis.moveToPoint(73, 23.9, 700);     // close, far, right, left wall sensors
+    cascade.move_absolute(-420, 127);  
     chassis.turnToPoint(99, 31.8, 700);
     chassis.moveToPoint(99, 31.8, 1000);   
     chassis.waitUntilDone();
     cascade.move_absolute(-100, 127);
     pros::delay(200);
     claw.toggle();
+    roofToggle.toggle();
     pros::delay(200);
     //distanceReset(BACK, NONE, RIGHT, NONE); 
     //1st pin scored going to 2nd
     
     chassis.moveToPoint(86.2, 31.8, 900, {.forwards = false});   
+    chassis.turnToPoint(93, 45, 700);
+    cascade.move_absolute(50, 127);
+    chassis.moveToPoint(93, 45, 1000, {.maxSpeed = 80});
+    chassis.moveToPoint(96.5, 48.77, 850);
+    chassis.waitUntilDone();
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(200);
+    cascade.move_absolute(-600, 127);  
+    chassis.turnToPoint(111, 31.7, 600);
+    chassis.moveToPoint(111, 31.7, 1200);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-260, 127);  
+    pros::delay(250);
+    claw.toggle();
+    chassis.moveToPoint(106, 45.32, 1000, {.forwards = false});
+    cascade.move_absolute(50, 127);  
+    chassis.turnToPoint(124.33, 35.2, 700);
+    chassis.moveToPoint(124.33, 35.2, 1000, {.maxSpeed = 80});
+    chassis.moveToPoint(128.4, 32.5, 1000, {.maxSpeed = 50});
+    pros::delay(300);
+    claw.toggle();
+    pros::delay(200);
+    cascade.move_absolute(-850, 127);  
+    chassis.turnToPoint(110, 31, 850);
+    chassis.moveToPoint(110, 31, 850);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-600, 127);  
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(200);
+    chassis.moveToPoint(138, 16.64, 1000,  {.forwards = false});
+
+
+    
+
+    //skills starts ehre
+    //ere
+
+
+    
+    
+
+
+    
+
+
+
+    /*
     cascade.move_absolute(0, 127);
     chassis.turnToHeading(45, 700);
     chassis.moveToPoint(94.6, 42.5, 900);
     //chassis.moveToPoint(91.7, 38.8, 900);
 
+/*
     int clawHeading = 0;
     int currHeading = chassis.getPose().theta;
 

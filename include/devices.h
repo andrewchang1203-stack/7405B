@@ -39,3 +39,4 @@ extern lemlib::Chassis chassis;
 // controller and pneumatics
 extern pros::Controller controller;
 extern pros::adi::Pneumatics claw;
+extern pros::adi::Pneumatics roofToggle;

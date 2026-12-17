@@ -137,7 +137,6 @@ void initialize() {
     chassis.setPose(0, 0, 0);
 	
     pros::lcd::print(0, "Calibration done");
-
     pros::Task screen_task([] {
         while (true) {
             lemlib::Pose pose = chassis.getPose();
@@ -184,10 +183,10 @@ void competition_initialize() {}
  */
 void autonomous() {
 	//skills();
-	farSide();
+	//farSide();
 	//loaderSide();
 	//test();
-	//test2();
+	test2();
 }
 
 /**

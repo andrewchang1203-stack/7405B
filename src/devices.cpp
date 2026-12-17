@@ -45,7 +45,7 @@ pros::Distance backward_distance_sensor(14);
 pros::Distance right_distance_sensor(16);
 pros::Distance left_distance_sensor(17);
 pros::Distance clawdistance(12);
-pros::Rotation horizontal_rotation(18);
+pros::Rotation horizontal_rotation(18); 
 pros::Rotation vertical_rotation(19);
 
 //vertical 3.5
@@ -123,5 +123,6 @@ lemlib::Chassis chassis(drivetrain,         // drivetrain settings
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 pros::adi::Pneumatics claw = pros::adi::Pneumatics('H', true);
+pros::adi::Pneumatics roofToggle = pros::adi::Pneumatics('G', false);
 
 // initialize function. Runs on program startup
