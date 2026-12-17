@@ -46,21 +46,23 @@ void test2(){
     claw.toggle();
     chassis.moveToPoint(106, 45.32, 1000, {.forwards = false});
     cascade.move_absolute(50, 127);  
-    chassis.turnToPoint(124.33, 35.2, 700);
-    chassis.moveToPoint(124.33, 35.2, 1000, {.maxSpeed = 80});
-    chassis.moveToPoint(128.4, 32.5, 1000, {.maxSpeed = 50});
-    pros::delay(300);
-    claw.toggle();
-    pros::delay(200);
-    cascade.move_absolute(-850, 127);  
-    chassis.turnToPoint(110, 31, 850);
-    chassis.moveToPoint(110, 31, 850);
-    chassis.waitUntilDone();
-    cascade.move_absolute(-600, 127);  
-    pros::delay(200);
-    claw.toggle();
-    pros::delay(200);
-    chassis.moveToPoint(138, 16.64, 1000,  {.forwards = false});
+    chassis.turnToPoint(124.33, 36.2, 700);
+    chassis.moveToPoint(124.33, 36.2, 1000, {.maxSpeed = 80});
+    chassis.moveToPoint(127.65, 34.4, 1000, {.maxSpeed = 50});
+    // pros::delay(300);
+    // claw.toggle();
+    // pros::delay(200);
+    // cascade.move_absolute(-850, 127);  
+    // chassis.turnToPoint(114, 16.4, 850);
+    // chassis.moveToPoint(114, 16.4, 850);
+    // chassis.waitUntilDone();
+    // cascade.move_absolute(-600, 127);  
+    // pros::delay(200);
+    // claw.toggle();
+    // pros::delay(200);
+
+
+    // chassis.moveToPoint(138, 16.64, 1000,  {.forwards = false});
 
 
     
