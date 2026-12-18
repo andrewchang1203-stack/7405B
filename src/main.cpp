@@ -183,11 +183,11 @@ void competition_initialize() {}
  */
 void autonomous() {
 	//skills();
-	//farSide();
+	farSide();
 	//loaderSide();
 	//test();
 	//test2();
-	loader3pin();
+	//loader3pin();
 }
 
 /**
