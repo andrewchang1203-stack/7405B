@@ -5,7 +5,63 @@
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
 
-
+void loader3pin(){
+    roofToggle.toggle();
+    chassis.setPose(73, 0, 0); 
+    
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);     
+              // heading must be the real field heading (0 = facing far wall)
+    distanceReset(BACK, NONE, NONE, NONE);
+    pros::delay(100);
+    //put preload in goal 
+    chassis.moveToPoint(73, 23.9, 700);     // close, far, right, left wall sensors
+    cascade.move_absolute(-420, 127);  
+    chassis.turnToPoint(99, 31.8, 700);
+    chassis.moveToPoint(99, 31.8, 800);   
+    chassis.waitUntilDone();
+    cascade.move_absolute(-100, 127);
+    pros::delay(200);
+    claw.toggle();
+    roofToggle.toggle();
+    pros::delay(200);
+    //distanceReset(BACK, NONE, RIGHT, NONE); 
+    //1st pin scored going to 2nd
+    
+    chassis.moveToPoint(86.2, 31.8, 900, {.forwards = false});   
+    chassis.turnToPoint(92.3, 45, 700);
+    cascade.move_absolute(50, 127);
+    chassis.moveToPoint(92.3, 45, 900, {.maxSpeed = 80});
+    chassis.moveToPoint(96.3, 48.77, 650);
+    chassis.waitUntilDone();
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(200);
+    cascade.move_absolute(-600, 127);  
+    chassis.turnToPoint(111, 31.7, 600);
+    chassis.moveToPoint(111, 31.7, 800);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-260, 127);  
+    pros::delay(250);
+    claw.toggle();
+    chassis.moveToPoint(106, 45.32, 1000, {.forwards = false});
+    cascade.move_absolute(50, 127);  
+    chassis.turnToPoint(124.33, 37, 700);
+    chassis.moveToPoint(124.33, 37, 900, {.maxSpeed = 80});
+    chassis.moveToPoint(129, 33, 700, {.maxSpeed = 50});
+    //getting 3rd done
+    chassis.waitUntilDone();
+    claw.toggle();
+    pros::delay(200);
+    cascade.move_absolute(-850, 127);  
+    chassis.turnToPoint(112, 20, 750);
+    chassis.moveToPoint(112, 20, 850);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-600, 127);  
+    pros::delay(200);
+    claw.toggle();
+    pros::delay(200);
+    /**/
+}
 void test2(){
     roofToggle.toggle();
     chassis.setPose(73, 0, 0); 
