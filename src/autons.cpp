@@ -400,7 +400,7 @@ void farSide(){
     //roofToggle.toggle();
     chassis.setPose(0,0,0);
     cascade.set_zero_position(0);
-    //cascade.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
     toggle.move(-127);
     pros::delay(375);
     toggle.move(0);
