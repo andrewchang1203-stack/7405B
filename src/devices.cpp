@@ -22,7 +22,8 @@ pros::MotorGroup left_motor_group({-7, -8, -9}, pros::MotorGears::blue);
 
 // pros::MotorGroup cascade({[0]=-2, [1]=11} gearset::pros:MotorGears::blue); // cascade lift motors
 
-// pros::MotorGroup cascade{ 5, -6};
+//pros::MotorGroup cascade{ 5, -6};
+pros::MotorGroup cascadeDown{-6, 5};
 pros::MotorGroup cascade{ 5, -6, 10}; // port 10 is also the toggle motor below. flip to -10 if it fights 5/6
 pros::Motor toggle{-10};
 //Lift lift({-4, 7}, 9, 0.1, 0.0, 0.0, 0.0, -1000, 1000);
