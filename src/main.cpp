@@ -246,6 +246,9 @@ void opcontrol() {
 		else if (!clawLiftActive()) {
 			cascade.move(0); 
 		}
+		if (controller.get_digital(DIGITAL_B)){
+			roofToggle.toggle();
+		}
 		// if (controller.get_digital_new_press(DIGITAL_R1)) {
 		// 	claw.toggle();		
 		// 	
