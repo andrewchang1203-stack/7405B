@@ -124,10 +124,10 @@ void skills2(){
     cascade.move_absolute(50, 127);  
 
     
-    chassis.turnToPoint(124, 41.32, 700);
-    chassis.moveToPoint(124, 41.32, 900, {.minSpeed = 40});
+    chassis.turnToPoint(124, 39, 700);
+    chassis.moveToPoint(124, 39, 900);
     //autisticAutoClamp();
-    chassis.moveToPoint(128.9, 38, 500, {.maxSpeed = 35});
+    chassis.moveToPoint(128.9, 39, 800, {.maxSpeed = 35});
 
     
     chassis.waitUntilDone();
@@ -141,13 +141,15 @@ void skills2(){
     pros::delay(200);
     claw.toggle();
     pros::delay(200);
+    //xcore
     chassis.moveToPoint(146.75, 22.5, 1000, {.forwards = false});
     cascade.move_absolute(50, 127);  
     //chassis.moveToPoint(145.68, 23, 600);
-    chassis.turnToPoint(146.13, 0, 700);
-    chassis.moveToPoint(147, 19, 800, {.minSpeed = 60});
-    chassis.moveToPoint(147.7, 0, 800, {.maxSpeed = 40});
-    //distanceReset(FRONT, NONE, LEFT, NONE);
+    chassis.turnToPoint(148.13, 0, 700);
+    chassis.moveToPoint(148, 5, 800);
+    chassis.moveToPoint(148, 0, 800, {.maxSpeed = 40});
+    distanceReset(FRONT, NONE, LEFT, NONE);
+    /*/
     pros::delay(700);
    claw.toggle();
     chassis.moveToPoint(146.75, 22.5, 1100, {.forwards = false, .minSpeed = 60});
@@ -165,7 +167,7 @@ void skills2(){
 
 
 
-    /*/
+    /*
     //getting 3rd done
     chassis.waitUntilDone();
     claw.toggle();
