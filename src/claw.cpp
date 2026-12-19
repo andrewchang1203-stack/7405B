@@ -47,6 +47,12 @@ double clampDistance(double drive) {
     return CLAW_BASE_DIST + CLAW_SPEED_ADD * std::pow(s, CLAW_SPEED_POW);
 }
 
+void autisticAutoClamp(){
+    if(clawdistance.get_distance() < 800){
+        claw.toggle();
+    }
+}
+
 // bool autoClamp(int drive) {
 bool autoClamp() {
     if (!autoClampOn) return false;

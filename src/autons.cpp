@@ -1,4 +1,5 @@
 //#include "main.h"
+#include "claw.h"
 #include "devices.h"
 //#include "lift.h"
 //#include "claw.h"
@@ -84,10 +85,10 @@ void skills2(){
     distanceReset(BACK, NONE, NONE, NONE);
     pros::delay(200);
     //put preload in goal 
-    chassis.moveToPoint(73, 27, 700);     // close, far, right, left wall sensors
+    chassis.moveToPoint(73, 25, 700);     // close, far, right, left wall sensors
     cascade.move_absolute(-420, 127);  
-    chassis.turnToPoint(100, 34.5, 700);
-    chassis.moveToPoint(100, 34.5, 800, {.maxSpeed = 90});   
+    chassis.turnToPoint(103.9, 33.5, 700);
+    chassis.moveToPoint(103.9, 33.5, 800, {.maxSpeed = 44});   
     chassis.waitUntilDone();
     pros::delay(300);
     cascade.move_absolute(-100, 127);
@@ -99,18 +100,19 @@ void skills2(){
     //1st pin scored going to 2nd
     
     chassis.moveToPoint(85, 34.5, 900, {.forwards = false});   
-    chassis.turnToPoint(93.5, 45, 700);
+    chassis.turnToPoint(92.5, 44, 700);
     cascade.move_absolute(50, 127);
-    chassis.moveToPoint(93.5, 45, 900, {.maxSpeed = 80});
-    chassis.moveToPoint(96, 48.77, 650);
+    chassis.moveToPoint(92, 43.5, 900, {.minSpeed = 35});
+    //autisticAutoClamp();
+    chassis.moveToPoint(95, 47.2, 490, {.maxSpeed = 10});
     chassis.waitUntilDone();
     pros::delay(200);
     claw.toggle();
     pros::delay(200);
     //move to goal
     cascade.move_absolute(-600, 127);  
-    chassis.turnToPoint(112.5, 34.5, 600);
-    chassis.moveToPoint(112.5, 34.5, 800);
+    chassis.turnToPoint(112.5, 33, 600);
+    chassis.moveToPoint(112.5, 33, 800);
     chassis.waitUntilDone();
     cascade.move_absolute(-260, 127);  
     pros::delay(250);
@@ -120,20 +122,46 @@ void skills2(){
     chassis.moveToPoint(113, 50, 1000, {.forwards = false});
     
     cascade.move_absolute(50, 127);  
-    chassis.turnToPoint(128.4, 39, 700);
-    chassis.moveToPoint(128.4, 39, 900);
+
+    
+    chassis.turnToPoint(124, 41.32, 700);
+    chassis.moveToPoint(124, 41.32, 900, {.minSpeed = 40});
+    //autisticAutoClamp();
+    chassis.moveToPoint(128.9, 38, 500, {.maxSpeed = 35});
 
     
     chassis.waitUntilDone();
     claw.toggle();
     pros::delay(200);
-    chassis.turnToPoint(113, 23, 700);
+    chassis.turnToPoint(113, 22.5, 700);
     cascade.move_absolute(-950, 127);  
-    chassis.moveToPoint(113, 23, 700);
+    chassis.moveToPoint(113, 22.5, 700);
     chassis.waitUntilDone();
     cascade.move_absolute(-760, 127);  
     pros::delay(200);
     claw.toggle();
+    pros::delay(200);
+    chassis.moveToPoint(146.75, 22.5, 1000, {.forwards = false});
+    cascade.move_absolute(50, 127);  
+    //chassis.moveToPoint(145.68, 23, 600);
+    chassis.turnToPoint(146.13, 0, 700);
+    chassis.moveToPoint(147, 19, 800, {.minSpeed = 60});
+    chassis.moveToPoint(147.7, 0, 800, {.maxSpeed = 40});
+    //distanceReset(FRONT, NONE, LEFT, NONE);
+    pros::delay(700);
+   claw.toggle();
+    chassis.moveToPoint(146.75, 22.5, 1100, {.forwards = false, .minSpeed = 60});
+    chassis.turnToPoint(99.91, 19.8, 700);
+    cascade.move_absolute(-1200, 127);
+    chassis.moveToPoint(100, 19.8, 1000, {.maxSpeed = 65});
+    chassis.waitUntilDone();
+    pros::delay(200);
+    claw.toggle();
+
+
+    
+   
+
 
 
 
@@ -158,101 +186,9 @@ void skills2(){
 
 }
 void test(){
-     //score first pin
-    //roofToggle.toggle();
     chassis.setPose(0,0,0);
-    cascade.set_zero_position(0);
-    cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-    toggle.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-    // toggle.move(-127);
-    // pros::delay(375);
-    // toggle.move(0);
-    
-    
-    // chassis.moveToPoint(0, 6.5, 700);
-    cascade.move_absolute(-420, 127);
-    // pros::delay(50);
-    // // chassis.turnToPoint(-16,6.5,600);
-    // chassis.moveToPoint(-16,6.5,800); //dont increase minspeed
-    // chassis.waitUntilDone();
-    //roofToggle.toggle();
-
-    
-   // pros::delay(500);
-    cascade.move_absolute(-100, -127);
-    // pros::delay(350);
-    // claw.toggle();
-    // pros::delay(100);
-
-    
-
-    // //get wall pin
-    // chassis.moveToPoint(0,8,700, {.forwards = false});
-    cascade.move_absolute(0,127);
-   // chassis.turnToPoint(-9,-3,400);
-    cascade.move_absolute(0, -127);
-    // chassis.moveToPoint(-9,-3,800, {.maxSpeed = 70});
-    // chassis.swingToPoint(-13, -1, lemlib::DriveSide::LEFT, 675, {.forwards = false, .maxSpeed = 70});//swing to pin
-    // chassis.waitUntilDone();
-    // claw.toggle();
-    // pros::delay(200);
-    
-
-    //has pin, going to goal
-    cascade.move_absolute(-650, 127);
-    // chassis.turnToHeading(-115, 700);//after grabbing 2nd pin
-    // chassis.moveToPoint(0, 4, 700, {.forwards = false});
-    // chassis.turnToHeading(-270, 700);//after grabbing 2nd pin
-    // chassis.moveToPoint(23, 21, 700, {.minSpeed = 10}); //movetogoal
-    // chassis.waitUntilDone();
-    cascade.move_absolute(-250, 80);
-    pros::delay(500);
     claw.toggle();
-    pros::delay(100);
-
-    //getting second wall pin
-    chassis.moveToPoint(10.2, 19.3, 500, {.forwards = false});
-    cascade.move_absolute(0, -127);
-    //chassis.turnToHeading(-230, 700);
-    chassis.turnToPoint(29, 6, 500);
-    chassis.moveToPoint(30, 6, 800, {.maxSpeed = 70});
-    chassis.swingToHeading(-180, lemlib::DriveSide::RIGHT, 800);
-    chassis.waitUntilDone();
-    claw.toggle();
-    // chassis.turnToPoint(34.5, -1, 700);
-    // chassis.turnToPoint(28, 4, 600, {.minSpeed = 50});
-    // chassis.turnToHeading(-180, 500);
-    // claw.toggle();
-    // chassis.moveToPoint(28.5, 9, 850, {.maxSpeed = 100});
-    // //chassis.swingToPoint(38, -2, lemlib::DriveSide::LEFT, 1000);
-    // chassis.swingToHeading(195, lemlib::DriveSide::RIGHT, 890);
-    // chassis.waitUntilDone();
-    // claw.toggle();
-    // //Has pin going to goal
-    // pros::delay(300);
-    // cascade.move_absolute(-600, 127);
-    //Backed out
-    chassis.turnToHeading(90,600);
-    chassis.moveToPoint(13.1, 9.52, 700, {.forwards = false});
-    cascade.move_absolute(-420, 127);
-    chassis.turnToPoint(-14.69, 7.4, 600);
-    chassis.moveToPoint(-2.8, 3, 300, {.minSpeed = 50});
-    chassis.moveToPoint(-14.69, 6.4, 800, {.maxSpeed = 70});
-    chassis.waitUntilDone();
-    cascade.move_absolute(-250, 80);
-    pros::delay(200);
-    claw.toggle();
-
-    // chassis.moveToPoint(3,8,700, {.forwards = false});
-    // cascade.move_absolute(0, 127);
-    // chassis.turnToHeading(327, 300);
-    // chassis.moveToPoint(-21.67, 29.9, 1500, {.maxSpeed = 40});
-    // chassis.waitUntilDone();
-    // claw.toggle();
-    // cascade.move_absolute(-100, 127);
-
-    // // //scoring
-    // // chassis.turnToHeading(180, 1000);
+   autoClamp();
 }
 void skills() {
     
@@ -369,15 +305,19 @@ void skills() {
 void loaderSide() {
     
     //goes to the goal to place first pin
+    roofToggle.toggle();
     chassis.setPose(0,0,0);
     cascade.set_zero_position(0);
     cascade.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
     
-    toggle.move(-127);
-    pros::delay(2000);
-    toggle.move(0);
+    // toggle.move(-127);
+    pros::delay(200);
+    // toggle.move(0);
+    
     cascade.move_absolute(-420, 127);
-    chassis.moveToPoint(25,22,1200, {.maxSpeed = 60});
+    chassis.moveToPoint(0,22,1200);
+    chassis.turnToPoint(25,19,1200);
+    chassis.moveToPoint(25,19,1200, {.maxSpeed = 60});
     chassis.waitUntilDone();
     pros::delay(200);
     cascade.move_absolute(-100, 127);

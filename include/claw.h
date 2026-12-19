@@ -93,3 +93,5 @@ bool autoClampEnabled();
 
 /** Re-arm autoclamp manually (e.g. after opening the claw by hand). */
 void clawRearm();
+
+void autisticAutoClamp();
