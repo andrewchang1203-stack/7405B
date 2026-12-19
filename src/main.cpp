@@ -182,8 +182,8 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-	//skills();
-	farSide();
+	skills2();
+	//farSide();
 	//loaderSide();
 	//test();
 	//test2();
