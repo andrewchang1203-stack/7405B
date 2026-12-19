@@ -89,6 +89,7 @@ void skills2(){
     chassis.turnToPoint(100, 34.5, 700);
     chassis.moveToPoint(100, 34.5, 800, {.maxSpeed = 90});   
     chassis.waitUntilDone();
+    pros::delay(300);
     cascade.move_absolute(-100, 127);
     pros::delay(200);
     claw.toggle();
@@ -119,15 +120,20 @@ void skills2(){
     chassis.moveToPoint(113, 50, 1000, {.forwards = false});
     
     cascade.move_absolute(50, 127);  
-    chassis.turnToPoint(122.4, 42.67, 700);
-    chassis.moveToPoint(122.4, 42.67, 900);
-    chassis.moveToPoint(124, 40.84, 700, {.maxSpeed = 60});
+    chassis.turnToPoint(128.4, 39, 700);
+    chassis.moveToPoint(128.4, 39, 900);
+
     
     chassis.waitUntilDone();
     claw.toggle();
-    chassis.turnToPoint(116.2, 23, 700);
-    cascade.move_absolute(-800, 127);  
-    chassis.moveToPoint(116.2, 23, 700);
+    pros::delay(200);
+    chassis.turnToPoint(113, 23, 700);
+    cascade.move_absolute(-950, 127);  
+    chassis.moveToPoint(113, 23, 700);
+    chassis.waitUntilDone();
+    cascade.move_absolute(-760, 127);  
+    pros::delay(200);
+    claw.toggle();
 
 
 
